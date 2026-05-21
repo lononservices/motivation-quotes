@@ -1,0 +1,185 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #0c0b09;
+  --color-text: #f0e6d3;
+  --color-author: #9b8878;
+  --color-accent: #c4945a;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(ellipse 90% 70% at 50% 45%, #1d1a16 0%, #0c0b09 75%);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* ── Stage ─────────────────────────────────────────────── */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  max-width: 740px;
+  width: 100%;
+}
+
+/* ── Quote block ────────────────────────────────────────── */
+
+.quote-block {
+  position: relative;
+  padding: 1rem 0.5rem 0.5rem 2.5rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.quote-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Decorative opening quote mark */
+.quote-block::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(9rem, 22vw, 18rem);
+  font-weight: 300;
+  line-height: 0.75;
+  color: var(--color-accent);
+  opacity: 0.13;
+  position: absolute;
+  top: -0.25rem;
+  left: -0.75rem;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ── Quote text ─────────────────────────────────────────── */
+
+#quote-text {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.55rem, 3.6vw, 2.65rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--color-text);
+  quotes: none;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Author ─────────────────────────────────────────────── */
+
+#quote-author {
+  margin-top: 1.6rem;
+  font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-author);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+
+.divider {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0.45;
+  border: none;
+  margin: 0 auto;
+}
+
+/* ── New Quote button ───────────────────────────────────── */
+
+.new-quote-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Jost', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-author);
+  padding: 0.4rem 0;
+  position: relative;
+  transition: color 0.25s ease;
+  display: inline-block;
+}
+
+.new-quote-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 0.35s ease;
+}
+
+.new-quote-btn:hover {
+  color: var(--color-accent);
+}
+
+.new-quote-btn:hover::after,
+.new-quote-btn:focus-visible::after {
+  width: 100%;
+}
+
+.new-quote-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+  color: var(--color-accent);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  body {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .quote-block {
+    padding-left: 1.5rem;
+  }
+
+  #quote-text {
+    font-size: 1.35rem;
+  }
+
+  #quote-author {
+    font-size: 0.75rem;
+  }
+
+  .stage {
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  #quote-text {
+    font-size: 1.2rem;
+  }
+}
